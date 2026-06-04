@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion Brand Creative Director Timeline</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #fff; color: #1a1a1a; font-size: 13px;
+}
+h1 {
+  font-size: 15px; font-weight: 500;
+  padding: 18px 20px 6px; color: #1a1a1a;
+  border-bottom: 0.5px solid #e0e0e0; margin-bottom: 4px;
+}
+.subtitle { font-size: 11px; color: #888; padding: 4px 20px 6px; }
+
+/* ── Sort Bar ── */
+.sort-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 20px 10px; flex-wrap: wrap;
+}
+.sort-bar span { font-size: 10px; color: #aaa; }
+.sort-btn {
+  font-size: 10px; padding: 3px 10px;
+  border: 0.5px solid #ccc; border-radius: 12px;
+  background: #fff; color: #555; cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+.sort-btn:hover { background: #f5f5f5; }
+.sort-btn.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+
+/* ── Country Section Heading ── */
+.country-heading {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 0 3px; margin-left: 152px;
+  font-size: 10px; font-weight: 500; color: #999;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.country-heading::after {
+  content: ''; flex: 1; height: 0.5px; background: #e8e8e8;
+}
+
+#timeline-wrap { overflow-x: auto; padding: 0 20px 20px; }
+#timeline { min-width: 900px; position: relative; }
+
+.axis-row { display: flex; align-items: flex-end; margin-bottom: 4px; height: 20px; }
+.brand-label-spacer { width: 152px; min-width: 152px; }
+.axis-area { position: relative; flex: 1; height: 20px; }
+.year-tick {
+  position: absolute; font-size: 10px; color: #bbb;
+  transform: translateX(-50%); bottom: 0;
+}
+
+.brand-row { display: flex; align-items: center; margin-bottom: 2px; }
+.brand-label {
+  width: 152px; min-width: 152px;
+  font-size: 10px; font-weight: 500; color: #555;
+  text-align: right; padding-right: 10px;
+  white-space: nowrap; letter-spacing: 0.02em; line-height: 1.2;
+}
+.brand-label .main-name { display: block; }
+
+.bar-area { position: relative; flex: 1; height: 24px; }
+
+/* DIOR 2-line block */
+.dior-block { display: flex; margin-bottom: 2px; }
+.dior-label-col {
+  width: 152px; min-width: 152px;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-right: 10px; text-align: right;
+}
+.dior-label-main { font-size: 10px; font-weight: 500; color: #555; letter-spacing: 0.02em; }
+.dior-label-sub { font-size: 9px; color: #aaa; margin-top: 1px; }
+.dior-bar-col { flex: 1; position: relative; height: 50px; }
+
+.cd-bar {
+  position: absolute; height: 20px; top: 2px;
+  border-radius: 3px; cursor: pointer;
+  transition: opacity 0.12s;
+  display: flex; align-items: center; overflow: hidden;
+}
+.cd-bar.dior-w { top: 2px; height: 20px; }
+.cd-bar.dior-m { top: 28px; height: 20px; }
+.cd-bar.dior-span {
+  top: 0; height: 50px; border-radius: 4px; z-index: 5;
+  border: 2px solid rgba(0,0,0,0.12);
+}
+.cd-bar.dior-span span { font-size: 10px; }
+.cd-bar span {
+  font-size: 9.5px; font-weight: 500;
+  white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; padding: 0 5px;
+  pointer-events: none;
+}
+.cd-bar.dimmed { opacity: 0.1; }
+.cd-bar.highlighted { opacity: 1; box-shadow: 0 0 0 2px rgba(0,0,0,0.28); z-index: 10; }
+.cd-bar.dior-span.highlighted { box-shadow: 0 0 0 2.5px rgba(0,0,0,0.35); }
+
+.cd-bar.is-founder {
+  border: 1.5px solid rgba(0,0,0,0.22);
+  overflow: visible;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 3px,
+    rgba(255,255,255,0.45) 3px,
+    rgba(255,255,255,0.45) 4.5px
+  ) !important;
+  background-blend-mode: overlay;
+}
+.cd-bar.is-founder span { overflow: visible; text-overflow: clip; font-style: italic; }
+.cd-bar.is-current { border: 1.5px solid rgba(0,0,0,0.40); overflow: visible; }
+.cd-bar.is-current span { overflow: visible; text-overflow: clip; }
+
+.dior-divider {
+  position: absolute; left: 0; right: 0; top: 25px;
+  height: 0.5px; background: rgba(0,0,0,0.06); pointer-events: none; z-index: 1;
+}
+.grid-line {
+  position: absolute; top: 0; bottom: 0;
+  width: 0.5px; background: #f0f0f0; pointer-events: none;
+}
+.era-divider {
+  position: absolute; top: 0; bottom: 0;
+  width: 1px; background: #e8e8e8; pointer-events: none;
+}
+.dior-sub-label {
+  position: absolute; left: 2px; font-size: 8px; color: #bbb;
+  pointer-events: none; z-index: 2;
+}
+.dior-sub-label.w { top: 4px; }
+.dior-sub-label.m { top: 30px; }
+
+.tooltip {
+  position: fixed; background: #fff; border: 0.5px solid #ccc;
+  border-radius: 6px; padding: 8px 12px; font-size: 12px; color: #1a1a1a;
+  pointer-events: none; z-index: 1000; max-width: 260px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: none;
+}
+.tt-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.tt-brand { font-size: 11px; color: #888; }
+.tt-moves { font-size: 11px; color: #555; margin-top: 5px; border-top: 0.5px solid #eee; padding-top: 5px; }
+
+.legend {
+  padding: 10px 20px 8px; border-top: 0.5px solid #f0f0f0;
+  display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 4px;
+}
+.legend-title { font-size: 10px; color: #aaa; width: 100%; margin-bottom: 2px; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #666; cursor: pointer; }
+.legend-swatch { width: 28px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.scale-note { font-size: 10px; color: #bbb; padding: 4px 20px 10px; }
+</style>
+</head>
+<body>
+<h1>Fashion Brand Creative Director Timeline</h1>
+<p class="subtitle">Hover over a bar to highlight the same designer across brands | Colored = Multiple brands | Dashed/Striped = Founder/Family | Solid Border = Current CD</p>
+
+<div class="sort-bar">
+  <span>Sort by:</span>
+  <button class="sort-btn active" data-sort="default">Default (Founded)</button>
+  <button class="sort-btn" data-sort="country">Country</button>
+</div>
+
+<div id="timeline-wrap">
+  <div id="timeline"></div>
+</div>
+<p class="scale-note">* Non-linear scale: Compressed before 1990, expanded after 1990.</p>
+<div class="legend" id="legend"></div>
+<div class="tooltip" id="tt"></div>
+
+<script>
+// ── Non-linear Scale ───────────────────────────────────────────
+const eras = [
+  { start:1850, end:1920, weight:5  },
+  { start:1920, end:1960, weight:8  },
+  { start:1960, end:1990, weight:14 },
+  { start:1990, end:2000, weight:12 },
+  { start:2000, end:2010, weight:20 },
+  { start:2010, end:2020, weight:22 },
+  { start:2020, end:2026, weight:19 },
+];
+const totalWeight = eras.reduce((s,e)=>s+e.weight,0);
+let cum=0;
+eras.forEach(era=>{
+  era.offsetPct=cum;
+  era.widthPct=era.weight/totalWeight*100;
+  cum+=era.widthPct;
+  era.years=era.end-era.start;
+});
+function yearToPct(y){
+  for(const era of eras){
+    if(y>=era.start&&y<=era.end)
+      return era.offsetPct+(y-era.start)/era.years*era.widthPct;
+  }
+  return y<eras[0].start?0:100;
+}
+function barPos(s,e){
+  const l=yearToPct(s), r=yearToPct(e);
+  return{ left:l.toFixed(3)+'%', width:(r-l).toFixed(3)+'%' };
+}
+
+// ── Color Definitions ──────────────────────────────────────────
+const multiColors = {
+  "Karl Lagerfeld":      { bg:"#AFA9EC", tx:"#26215C" },
+  "Tom Ford":            { bg:"#3a3a37", tx:"#F1EFE8" },
+  "Hedi Slimane":        { bg:"#E8785A", tx:"#ffffff" },
+  "John Galliano":       { bg:"#D4537E", tx:"#ffffff" },
+  "Raf Simons":          { bg:"#378ADD", tx:"#ffffff" },
+  "Maria Grazia Chiuri": { bg:"#FAC775", tx:"#412402" },
+  "Jonathan Anderson":   { bg:"#1D9E75", tx:"#ffffff" },
+  "Riccardo Tisci":      { bg:"#7F77DD", tx:"#ffffff" },
+  "Matthieu Blazy":      { bg:"#5DCAA5", tx:"#04342C" },
+  "Daniel Lee":          { bg:"#185FA5", tx:"#ffffff" },
+  "Kim Jones":           { bg:"#EF9F27", tx:"#412402" },
+  "Clare Waight Keller": { bg:"#ED93B1", tx:"#4B1528" },
+  "Alessandro Michele":  { bg:"#CECBF6", tx:"#26215C" },
+  "Phoebe Philo":        { bg:"#9FE1CB", tx:"#04342C" },
+  "Jil Sander":          { bg:"#B8B0A0", tx:"#2C2C2A" },
+};
+const defaultColor = { bg:"#E4E2DC", tx:"#666260" };
+const founderColor = { bg:"#D0CEC8", tx:"#555350" };
+const founders = new Set([
+  "Coco Chanel","Christian Dior","Yves Saint Laurent",
+  "Guccio Gucci","Salvatore Ferragamo","Thomas Burberry",
+  "Hubert de Givenchy","Valentino Garavani","Gaby Aghion",
+  "Martin Margiela","Edoardo & Adele Fendi","Enrique Loewe",
+  "Moltedo family","Ferragamo family",
+  "Louis Vuitton","Jil Sander",
+]);
+const CURRENT_END = 2026;
+
+// ── Brand Data ────────────────────────────────────────────────
+// Country Order: FR → IT → ES → DE → GB
+const brandGroups = [
+  { type:'normal', country:'FR', founded:1910, name:"CHANEL", bars:[
+    {d:"Coco Chanel", s:1910, e:1971},
+    {d:"Karl Lagerfeld", s:1983, e:2019},
+    {d:"Virginie Viard", s:2019, e:2024},
+    {d:"Matthieu Blazy", s:2025, e:2026},
+  ]},
+  { type:'dior', country:'FR', founded:1946,
+    wBars:[
+      {d:"John Galliano", s:1996, e:2011},
+      {d:"Raf Simons", s:2012, e:2015},
+      {d:"Maria Grazia Chiuri", s:2016, e:2025},
+    ],
+    mBars:[
+      {d:"Hedi Slimane", s:2000, e:2007},
+      {d:"Kris Van Assche", s:2007, e:2018},
+      {d:"Kim Jones", s:2018, e:2025},
+    ],
+    spanBars:[
+      {d:"Christian Dior", s:1946, e:1957},
+      {d:"Jonathan Anderson", s:2025, e:2026},
+    ],
+  },
+  { type:'normal', country:'FR', founded:1961, name:"SAINT LAURENT", bars:[
+    {d:"Yves Saint Laurent", s:1961, e:2002},
+    {d:"Tom Ford", s:1999, e:2004},
+    {d:"Stefano Pilati", s:2004, e:2012},
+    {d:"Hedi Slimane", s:2012, e:2016},
+    {d:"Anthony Vaccarello", s:2016, e:2026},
+  ]},
+  { type:'normal', country:'FR', founded:1945, name:"CELINE", bars:[
+    {d:"Michael Kors", s:1997, e:2004},
+    {d:"Phoebe Philo", s:2008, e:2018},
+    {d:"Hedi Slimane", s:2018, e:2024},
+    {d:"Michael Rider", s:2024, e:2026},
+  ]},
+  { type:'normal', country:'FR', founded:1952, name:"GIVENCHY", bars:[
+    {d:"Hubert de Givenchy", s:1952, e:1995},
+    {d:"John Galliano", s:1995, e:1996},
+    {d:"Alexander McQueen", s:1996, e:2001},
+    {d:"Julien Macdonald", s:2001, e:2004},
+    {d:"Riccardo Tisci", s:2005, e:2017},
+    {d:"Clare Waight Keller", s:2017, e:2020},
+    {d:"Matthew Williams", s:2020, e:2023},
+    {d:"Sarah Burton", s:2024, e:2026},
+  ]},
+  { type:'normal', country:'FR', founded:1952, name:"CHLOÉ", bars:[
+    {d:"Gaby Aghion", s:1952, e:1985},
+    {d:"Stella McCartney", s:1997, e:2001},
+    {d:"Phoebe Philo", s:2001, e:2006},
+    {d:"Clare Waight Keller", s:2011, e:2017},
+    {d:"Natacha Ramsay-Levi", s:2017, e:2020},
+    {d:"Gabriela Hearst", s:2020, e:2023},
+  ]},
+  { type:'normal', country:'FR', founded:1854, name:"LOUIS VUITTON (Women)", bars:[
+    {d:"Louis Vuitton", s:1854, e:1892},
+    {d:"Marc Jacobs", s:1997, e:2013},
+    {d:"Nicolas Ghesquière", s:2013, e:2026},
+  ]},
+  { type:'normal', country:'FR', founded:1854, name:"LOUIS VUITTON (Men)", bars:[
+    {d:"Kim Jones", s:2011, e:2018},
+    {d:"Virgil Abloh", s:2018, e:2021},
+    {d:"Pharrell Williams", s:2023, e:2026},
+  ]},
+  { type:'normal', country:'FR', founded:1988, name:"MAISON MARGIELA", bars:[
+    {d:"Martin Margiela", s:1988, e:2009},
+    {d:"Design Team", s:2009, e:2014},
+    {d:"John Galliano", s:2014, e:2026},
+  ]},
+  { type:'normal', country:'IT', founded:1921, name:"GUCCI", bars:[
+    {d:"Guccio Gucci", s:1921, e:1953},
+    {d:"Tom Ford", s:1994, e:2004},
+    {d:"Frida Giannini", s:2006, e:2015},
+    {d:"Alessandro Michele", s:2015, e:2022},
+    {d:"Sabato De Sarno", s:2023, e:2025},
+    {d:"Demna", s:2025, e:2026},
+  ]},
+  { type:'normal', country:'IT', founded:1966, name:"BOTTEGA VENETA", bars:[
+    {d:"Moltedo family", s:1966, e:2001},
+    {d:"Tomas Maier", s:2001, e:2018},
+    {d:"Daniel Lee", s:2018, e:2021},
+    {d:"Matthieu Blazy", s:2021, e:2024},
+    {d:"Louise Trotter", s:2025, e:2026},
+  ]},
+  { type:'normal', country:'IT', founded:1927, name:"FERRAGAMO", bars:[
+    {d:"Salvatore Ferragamo", s:1927, e:1960},
+    {d:"Ferragamo family", s:1960, e:2011},
+    {d:"Massimiliano Giornetti", s:2011, e:2016},
+    {d:"Paul Andrew", s:2019, e:2021},
+    {d:"Maximilian Davis", s:2022, e:2026},
+  ]},
+  { type:'normal', country:'IT', founded:1960, name:"VALENTINO", bars:[
+    {d:"Valentino Garavani", s:1960, e:2008},
+    {d:"Maria Grazia Chiuri", s:2008, e:2016},
+    {d:"Pierpaolo Piccioli", s:2016, e:2024},
+    {d:"Alessandro Michele", s:2024, e:2026},
+  ]},
+  { type:'normal', country:'IT', founded:1925, name:"FENDI", bars:[
+    {d:"Edoardo & Adele Fendi", s:1925, e:1980},
+    {d:"Karl Lagerfeld", s:1965, e:2019},
+    {d:"Kim Jones", s:2020, e:2024},
+  ]},
+  { type:'normal', country:'ES', founded:1872, name:"LOEWE", bars:[
+    {d:"Enrique Loewe", s:1872, e:1990},
+    {d:"Narciso Rodriguez", s:1997, e:2001},
+    {d:"Stuart Vevers", s:2007, e:2013},
+    {d:"Jonathan Anderson", s:2013, e:2024},
+  ]},
+  { type:'normal', country:'DE', founded:1968, name:"JIL SANDER", bars:[
+    {d:"Jil Sander", s:1968, e:2000},
+    {d:"Raf Simons", s:2005, e:2012},
+    {d:"Jil Sander", s:2012, e:2013},
+    {d:"Luke & Lucie Meier", s:2017, e:2026},
+  ]},
+  { type:'normal', country:'GB', founded:1856, name:"BURBERRY", bars:[
+    {d:"Thomas Burberry", s:1856, e:1917},
+    {d:"Christopher Bailey", s:2001, e:2018},
+    {d:"Riccardo Tisci", s:2018, e:2022},
+    {d:"Daniel Lee", s:2022, e:2026},
+  ]},
+];
+
+const countryOrder = ['FR','IT','ES','DE','GB'];
+const countryLabel = { FR:'🇫🇷 France', IT:'🇮🇹 Italy', ES:'🇪🇸 Spain', DE:'🇩🇪 Germany', GB:'🇬🇧 United Kingdom' };
+
+// Count unique brand appearances for each designer
+const designerBrands = {};
+brandGroups.forEach(g=>{
+  const add=(b,k)=>{ if(!designerBrands[b.d]) designerBrands[b.d]=new Set(); designerBrands[b.d].add(k); };
+  if(g.type==='normal') g.bars.forEach(b=>add(b,g.name));
+  else {
+    g.wBars.forEach(b=>add(b,'DIOR (Womenswear)'));
+    g.mBars.forEach(b=>add(b,'DIOR (Menswear)'));
+    g.spanBars.forEach(b=>add(b,'DIOR (Unified CD)'));
+  }
+});
+const multiDesigners = new Set(
+  Object.entries(designerBrands).filter(([,v])=>v.size>=2).map(([k])=>k)
+);
+
+function getColor(d){
+  if(multiDesigners.has(d)&&multiColors[d]) return multiColors[d];
+  if(founders.has(d)) return founderColor;
+  return defaultColor;
+}
+
+// ── Helpers ───────────────────────────────────────────────────
+const tickYears=[1860,1900,1920,1940,1960,1980,1990,2000,2005,2010,2015,2020,2025];
+function addGridLines(el){
+  eras.forEach(era=>{
+    const d=document.createElement('div'); d.className='era-divider';
+    d.style.left=era.offsetPct.toFixed(2)+'%'; el.appendChild(d);
+  });
+  tickYears.forEach(y=>{
+    const gl=document.createElement('div'); gl.className='grid-line';
+    gl.style.left=yearToPct(y).toFixed(2)+'%'; el.appendChild(gl);
+  });
+}
+
+function makeBar(b, brandKey, extraClass=''){
+  const col=getColor(b.d);
+  const pos=barPos(b.s,b.e);
+  const bar=document.createElement('div');
+  const isFounder=founders.has(b.d);
+  const isCurrent=b.e>=CURRENT_END;
+  let cls='cd-bar';
+  if(extraClass) cls+=' '+extraClass;
+  if(isFounder)  cls+=' is-founder';
+  if(isCurrent)  cls+=' is-current';
+  bar.className=cls;
+  bar.dataset.designer=b.d;
+  bar.dataset.brand=brandKey;
+  bar.dataset.start=b.s;
+  bar.dataset.end=b.e;
+  bar.style.left=pos.left;
+  bar.style.width=pos.width;
+  bar.style.background=col.bg;
+  const span=document.createElement('span');
+  span.textContent=b.d;
+  span.style.color=col.tx;
+  if(isFounder||isCurrent){
+    span.style.overflow='visible';
+    span.style.textOverflow='clip';
+    span.style.whiteSpace='nowrap';
+  }
+  bar.appendChild(span);
+  return bar;
+}
+
+// ── Rendering ──────────────────────────────────────────────────
+const timeline=document.getElementById('timeline');
+let currentSort='default';
+
+function buildAxis(){
+  const axisRow=document.createElement('div'); axisRow.className='axis-row';
+  const sp=document.createElement('div'); sp.className='brand-label-spacer';
+  axisRow.appendChild(sp);
+  const axisArea=document.createElement('div'); axisArea.className='axis-area';
+  eras.forEach((era,i)=>{
+    const bg=document.createElement('div');
+    bg.style.cssText=`position:absolute;left:${era.offsetPct.toFixed(2)}%;width:${era.widthPct.toFixed(2)}%;top:0;bottom:0;background:${i%2?'rgba(0,0,0,0.012)':'transparent'};pointer-events:none;`;
+    axisArea.appendChild(bg);
+  });
+  tickYears.forEach(y=>{
+    const tick=document.createElement('div'); tick.className='year-tick';
+    tick.style.left=yearToPct(y).toFixed(2)+'%'; tick.textContent=y;
+    axisArea.appendChild(tick);
+  });
+  axisRow.appendChild(axisArea);
+  return axisRow;
+}
+
+function buildDiorBlock(g){
+  const block=document.createElement('div'); block.className='dior-block';
+  const labelCol=document.createElement('div'); labelCol.className='dior-label-col';
+  labelCol.innerHTML=`<span class="dior-label-main">DIOR</span><span class="dior-label-sub">Women / Men</span>`;
+  block.appendChild(labelCol);
+  const barCol=document.createElement('div'); barCol.className='dior-bar-col';
+  addGridLines(barCol);
+  const div=document.createElement('div'); div.className='dior-divider'; barCol.appendChild(div);
+  const wlbl=document.createElement('div'); wlbl.className='dior-sub-label w'; wlbl.textContent='Womenswear'; barCol.appendChild(wlbl);
+  const mlbl=document.createElement('div'); mlbl.className='dior-sub-label m'; mlbl.textContent='Menswear'; barCol.appendChild(mlbl);
+  g.spanBars.forEach(b=>barCol.appendChild(makeBar(b,'DIOR (Unified CD)','dior-span')));
+  g.wBars.forEach(b=>barCol.appendChild(makeBar(b,'DIOR (Womenswear)','dior-w')));
+  g.mBars.forEach(b=>barCol.appendChild(makeBar(b,'DIOR (Menswear)','dior-m')));
+  block.appendChild(barCol);
+  return block;
+}
+
+function buildNormalRow(g){
+  const row=document.createElement('div'); row.className='brand-row';
+  const lbl=document.createElement('div'); lbl.className='brand-label';
+  lbl.innerHTML=`<span class="main-name">${g.name}</span>`;
+  row.appendChild(lbl);
+  const barArea=document.createElement('div'); barArea.className='bar-area';
+  addGridLines(barArea);
+  g.bars.forEach(b=>barArea.appendChild(makeBar(b,g.name)));
+  row.appendChild(barArea);
+  return row;
+}
+
+function sortedByFounded(groups){
+  return [...groups].sort((a,b)=>a.founded-b.founded);
+}
+
+function render(sort){
+  currentSort=sort;
+  timeline.innerHTML='';
+  timeline.appendChild(buildAxis());
+
+  if(sort==='default'){
+    sortedByFounded(brandGroups).forEach(g=>{
+      timeline.appendChild(g.type==='dior'?buildDiorBlock(g):buildNormalRow(g));
+    });
+  } else {
+    countryOrder.forEach(cc=>{
+      const groups=sortedByFounded(brandGroups.filter(g=>g.country===cc));
+      if(!groups.length) return;
+      const heading=document.createElement('div');
+      heading.className='country-heading';
+      heading.textContent=countryLabel[cc];
+      timeline.appendChild(heading);
+      groups.forEach(g=>{
+        timeline.appendChild(g.type==='dior'?buildDiorBlock(g):buildNormalRow(g));
+      });
+    });
+  }
+}
+
+render('default');
+
+// ── Sort Buttons ───────────────────────────────────────────────
+document.querySelectorAll('.sort-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.sort);
+  });
+});
+
+// ── Legend ─────────────────────────────────────────────────────
+const legendEl=document.getElementById('legend');
+const lt=document.createElement('div'); lt.className='legend-title';
+lt.textContent='Colored Bars (Designers who worked for multiple brands) — Hover to highlight';
+legendEl.appendChild(lt);
+
+const borderLegend=document.createElement('div');
+borderLegend.style.cssText='display:flex;gap:16px;margin-bottom:6px;flex-wrap:wrap;';
+borderLegend.innerHTML=`
+  <span style="display:flex;align-items:center;gap:6px;font-size:10px;color:#666;">
+    <span style="display:inline-block;width:28px;height:10px;border-radius:2px;background:#D0CEC8;border:1.5px solid rgba(0,0,0,0.22);background-image:repeating-linear-gradient(-45deg,transparent,transparent 3px,rgba(255,255,255,0.55) 3px,rgba(255,255,255,0.55) 4.5px);font-style:italic;"></span>
+    Founder / Family-run (Striped / Italic)
+  </span>
+  <span style="display:flex;align-items:center;gap:6px;font-size:10px;color:#666;">
+    <span style="display:inline-block;width:28px;height:10px;border-radius:2px;background:#E4E2DC;border:1.5px solid rgba(0,0,0,0.38);"></span>
+    Current CD (Active until 2026)
+  </span>
+`;
+legendEl.appendChild(borderLegend);
+
+[...multiDesigners].sort().forEach(d=>{
+  const col=multiColors[d]||defaultColor;
+  const item=document.createElement('div'); item.className='legend-item';
+  item.innerHTML=`<span class="legend-swatch" style="background:${col.bg};"></span>${d}`;
+  item.addEventListener('mouseenter',()=>highlight(d));
+  item.addEventListener('mouseleave',()=>clearHL());
+  legendEl.appendChild(item);
+});
+
+// ── Interactions ───────────────────────────────────────────────
+const tt=document.getElementById('tt');
+let active=null;
+
+function highlight(designer){
+  active=designer;
+  document.querySelectorAll('.cd-bar').forEach(b=>{
+    if(b.dataset.designer===designer){
+      b.classList.remove('dimmed'); b.classList.add('highlighted');
+    } else {
+      b.classList.add('dimmed'); b.classList.remove('highlighted');
+    }
+  });
+}
+function clearHL(){
+  active=null;
+  document.querySelectorAll('.cd-bar').forEach(b=>b.classList.remove('dimmed','highlighted'));
+  tt.style.display='none';
+}
+
+document.addEventListener('mouseover',e=>{
+  const bar=e.target.closest('.cd-bar');
+  if(!bar) return;
+  const designer=bar.dataset.designer;
+  if(designer===active) return;
+  highlight(designer);
+  const eRaw=parseInt(bar.dataset.end);
+  const eLabel=eRaw>=2026?'Present':eRaw;
+  const allBarsOfD=[...document.querySelectorAll('.cd-bar')].filter(b=>b.dataset.designer===designer);
+  const allBrands=[...new Set(allBarsOfD.map(b=>b.dataset.brand))];
+  const others=allBrands.filter(b=>b!==bar.dataset.brand);
+  tt.style.display='block';
+  tt.innerHTML=`
+    <div class="tt-name">${designer}</div>
+    <div class="tt-brand">${bar.dataset.brand} &nbsp;&nbsp; ${bar.dataset.start}–${eLabel}</div>
+    ${others.length?`<div class="tt-moves">Other Brands: ${others.join(', ')}</div>`:''}
+  `;
+});
+document.addEventListener('mousemove',e=>{
+  if(tt.style.display==='none') return;
+  tt.style.left=(e.clientX+16)+'px';
+  tt.style.top=(e.clientY-10)+'px';
+});
+document.addEventListener('mouseout',e=>{
+  const bar=e.target.closest('.cd-bar');
+  if(!bar) return;
+  if(e.relatedTarget?.closest?.('.cd-bar')) return;
+  clearHL();
+});
+</script>
+</body>
+</html>
